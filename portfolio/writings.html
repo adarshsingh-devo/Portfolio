@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Writings — Adarsh Singh</title>
+<meta name="description" content="Poetry and short stories by Adarsh Singh." />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#0B0B0B;--paper:#F4F3EF;--sky:#7FB3D5;--muted:rgba(11,11,11,.62);--line:rgba(11,11,11,.12);--script:'Great Vibes',cursive;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(127,179,213,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(127,179,213,.16),transparent 60%)}
+a{color:inherit}
+/* faded pencil-sketch background: very light, sits behind everything */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("assets/writings-bg.jpg") center 35%/cover no-repeat;opacity:.16;filter:grayscale(1) contrast(.9)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(244,243,239,.35),rgba(244,243,239,.85) 70%)}
+.top,.wrap{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,72px)}
+.logo{font-family:var(--script);font-size:30px;text-decoration:none}
+.back{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--ink);border-radius:99px;padding:9px 18px;transition:background .3s,color .3s}
+.back:hover{background:var(--ink);color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(40px,8vw,90px) clamp(20px,5vw,40px) 120px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--script);font-weight:400;font-size:clamp(64px,11vw,128px);line-height:1;margin:14px 0 10px}
+h1 span{color:var(--sky)}
+.intro{color:var(--muted);max-width:520px;line-height:1.7;font-size:16px}
+.grid{display:grid;gap:22px;margin-top:56px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.glass{background:rgba(255,255,255,.6);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1.5px solid var(--ink);border-radius:22px;box-shadow:0 18px 50px rgba(11,11,11,.06)}
+.piece{padding:26px 28px;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,background .4s}
+.piece:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(127,179,213,.3);background:rgba(255,255,255,.85)}
+.piece .d{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.piece h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:12px 0 10px}
+.piece p{color:var(--muted);font-size:15px;line-height:1.7;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.empty{grid-column:1/-1;padding:56px 32px;text-align:center}
+.empty .script{font-family:var(--script);font-size:64px;line-height:1.1}
+.empty p{color:var(--muted);margin-top:10px;line-height:1.7}
+.reader{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(11,11,11,.4);backdrop-filter:blur(6px)}
+.reader.on{display:flex}
+.reader .glass{max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:40px 44px;background:#fff}
+.reader h2{font-family:var(--script);font-weight:400;font-size:clamp(44px,6vw,64px);line-height:1.05;margin:10px 0 18px}
+.reader pre{font-family:Inter,system-ui,sans-serif;white-space:pre-wrap;font-size:17px;line-height:1.9;color:#222}
+.close{margin-top:26px;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:11px 20px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+@media (max-width:600px){.reader .glass{padding:28px 24px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="index.html#home" class="logo" aria-label="Adarsh Singh — home">A·S</a>
+  <a href="index.html#home" class="back">← Back to portfolio</a>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">Writings · Poetry &amp; Stories</div>
+  <h1>Writings<span>.</span></h1>
+  <p class="intro">Poems and short pieces where I put my imagination on paper. Tap any piece to read it in full.</p>
+
+  <section class="grid" id="grid" aria-label="Writings list"></section>
+</main>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="glass">
+    <div class="eyebrow" id="rDate"></div>
+    <h2 id="rTitle"></h2>
+    <pre id="rBody"></pre>
+    <button class="close" id="rClose">Close</button>
+  </div>
+</div>
+
+<script>
+/* ---- Writings store: add each piece as an object. Newest first. ----
+   { date: "2026-12", title: "Title", body: "line one\nline two\n\nnext stanza" } */
+const WRITINGS = [
+ {
+  "date": "",
+  "title": "स्याही का नाम",
+  "body": "मैं लाख कोशिशें करता हूँ उसे अपनी यादों से मिटाने की,\n\nन जाने उसने कौन-सी स्याही से अपना नाम गुदवा रखा है।\n\nवो तो लौटकर आया ही नहीं कभी मेरे पास,\n\nअब मैं इस जोड़े का क्या करूँ, जो मैंने उसके ख़ातिर सिलवा रखा है। 💔"
+ },
+ {
+  "date": "",
+  "title": "मर्द हूँ",
+  "body": "मर्द हूँ...\n\nमैं सबके सामने रो नहीं सकता,\n\nमर्द हूँ...\nहमको हमेशा चुप रहना सिखाया गया है।\n\nपिताजी से प्यार जताना चाहते हैं हम भी,\nपर गले कैसे लगना है, ये सिखाया नहीं गया है।\n\nमाँ को तो सब खुशी की बातें बता दिया करते हैं,\nपर ग़म को छिपाना भी सिखाया गया है।\n\nजो गोद में सिर रखकर सोना चाहता था अपनी प्रेमिका की,\nउसको सख़्त बनना सिखाया गया है।\n\nकभी जो ख़्वाब देखे थे अपने लिए हमने,\nउन ख़्वाबों को चादर से ढक,\nज़िम्मेदारियों का आईना दिखाया गया है।\n\nक्या करूँ मैं?\nकिसी से अपनी तकलीफ़ें बयाँ कर नहीं सकता हूँ।\n\nमर्द हूँ...\nमुझे मर्द बनना सिखाया गया है।"
+ },
+ {
+  "date": "",
+  "title": "Tum Jab Aati Ho",
+  "body": "Tum jab aati ho to mere dil mein ek toofan laati ho\n\nChaand bhi sharma jaaye, aisa tum in honthon se muskurati ho\n\nZulfon ko khole, aankho mein Kajal lagake jab bhi tum sharmaati ho\n\nHaaye, na jaane kyun tum ek jhatke mein inkaare-e-mohabbat ka khanjar utaar deti ho\n\nTumse ishq karne walo ki ek hi khwahish rehti hai\n\nTum unke mohabbat-naame ko apna lo...\n\nKya tumne bhi koi khel-e-jaadu ka saleeka seekh rkha hai\n\nJab bhi tum aati ho, mera hosh udaa deti ho"
+ },
+ {
+  "date": "",
+  "title": "ठंडी बेरुखी",
+  "body": "ये ठंड में कैसी बेरुखी हवा चल रही है\n\nजैसे उस्से उसकी मोहब्बत बिछड़ रही है\n\nलगता है हर गया वो भी बाजी इश्क की\n\nउसके मेहबूब के हाथों में किसी और के नाम की हीना लग रही है\n\nवो चुप चाप देखता रह गया तमाशा इस जहां की बगावत का\n\nवो चुप चाप देखता रह गया तमाशा इस जहां की बगावत का\n\nअब तो बेचारे से उसकी सांसें भी बिछड़ रही हैं"
+ },
+ {
+  "date": "",
+  "title": "Waqt Thoda Guzar Jaane Do",
+  "body": "Waqt thoda guzar jaane do\nSabke chehre main benaqaab karunga\nJo log chahte hain mujhe dubana\nUn sabke iradon ko main khaak karunga\n\nAbhi to gurur chhaya hai mujhpe meri rawani ka\nAbhi to gurur chhaya hai mujhpe meri rawani ka\nJab kholega khoon jawani ka to soch jara main kya kya karunga"
+ },
+ {
+  "date": "",
+  "title": "Bharosa",
+  "body": "Tu mujhe bharosa rakhne ko kehta hai\nTu mujhe bharosa rakhne ko kehta hai\nEk din tu hi mera vishwas tod kar jayega\nAaj jatata hai itni mohabbat mujhse\nKal ko tu kisi aur se dil lagayega\n\nTune apne dil ko ek kashti sa bana rakha hai\nTune apne dil ko ek kashti sa bana rakha hai\nJiska man Karega wo uspe sawaar ho jayega\n\nAaj tum kehti ho chalo bhaag chalte hain\nMagar jal meri berukhi haalat mein tera ye pyaar badal jayega\nLe jayega mujhe pakad kar thanedaar wahan se\nThanedaar ke saamne tera bayaan badal jayega tera imaan badal jayega"
+ },
+ {
+  "date": "",
+  "title": "Bagawat",
+  "body": "Kabhi Meri mohabbat mujhpe ehtaram Kiya karti thi\nMujhse jhuthi baatein kar mujhpe ehsan karti thi\nFir mujhse bichhad jane pe mujhe hi badnaam kiya karti thi\n\nJis din suna di gawahi maine apni chahat ki\nKaise usne meri chahat se bagawat ki\nKaise wo mere baahon mein hone pe kisi aur ka naam liya karti thi\nMain sirf tumhari hun wo kisi aur ko likh paigaam diya karti thi\n\nFir wo aayi hamein jhuthi wafaon ke kisse sunane\nFir se chahti thi wo mujhe apnane\nHamne bhi muh unse isqadar moda tha jaise lash rukh mod deti hai jaan se apne"
+ },
+ {
+  "date": "",
+  "title": "Kajal aur Payal",
+  "body": "आँखों में है काजल, पैरों में है पायल\nतेरी काली साड़ी ने मुझको किया है घायल\nहाथों में है कंगन, कानों में बाली\nमाथे पे बिंदी, होठों पर है लाली\nइन सब ने मिलकर मेरी दुनिया की है खाली\nबालों में गजरा है, हाथों में गुलाब\nइन्हें देखकर लुट गए मेरे सारे ख्वाब\nतेरे चेहरे पर चमक है, तेरे पैरों में है जूती\nतेरे चेहरे के नूर के सामने ये दुनिया लगती है झूठी\nतेरी आंखें हैं तीखी, आंखों में एक तिल है\nतेरी आंखें ही मेरी कातिल हैं\nजो देख तेरी नथुनी को मैं तुम्पर ऐसा मोह गया हूं\nहै कोई घाटना घटनी इतना तो मैं समझ गया हूं\nजब से देखा है तुझको मैं पागल पागल सा फिरता हूं\nमैं सीधा साधा लड़का तेरी अदाओं पे मरता हूं\nतुमसे प्यार करने में मेरा हुआ है एक नुक्सान\nक्योंकि तेरी होठों की मुस्कान ने ले ली है मेरी जान"
+ },
+ {
+  "date": "",
+  "title": "Deewana",
+  "body": "Main deewana hun mujhko tum deewana rehne de\nTumhi meri chahat ho meri chaahat ko barkarar rehne de\nYun na zeher ghol tu apni nafrat ka meri mohabbat mein\nMain tumse mohabbat karta hun tu mujhko mohabbat karne de"
+ },
+ {
+  "date": "",
+  "title": "Anjaan Raah",
+  "body": "Ki raah chalte mujhe dekhkar tum apna rukh kahin mod leti ho\nMain jo chahu tumhara ek dafa deedaar karna tum chehre pe dupatta odh leti ho\nWaise to tum milti ho sabse muskurate hue\nWaise to tum milti ho sabse muskurate hue\nMagar mujhko dekh tum apni nazrein kahin aur fer leti ho\nItna bhi na tadpao hamein ki hara dil isse sambhal na paaye\nMaine izhaar-e-mohabbat mein diye the jitne gulaab tumhe\nTum rafta rafta unki pankhudiya tod deti ho"
+ }
+];
+
+const grid = document.getElementById('grid');
+const reader = document.getElementById('reader');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+if (!WRITINGS.length) {
+  grid.innerHTML = '<div class="glass empty"><div class="script">Coming soon</div><p>New poems and stories will appear here.</p></div>';
+} else {
+  grid.innerHTML = WRITINGS.map((w, i) => `
+    <button class="glass piece" data-i="${i}" aria-label="Read ${esc(w.title)}">
+      <div class="d">${esc(w.date || '')}</div>
+      <h2>${esc(w.title)}</h2>
+      <p>${esc(w.body)}</p>
+    </button>`).join('');
+}
+
+function openPiece(i) {
+  const w = WRITINGS[i];
+  document.getElementById('rDate').textContent = w.date || '';
+  document.getElementById('rTitle').textContent = w.title;
+  document.getElementById('rBody').textContent = w.body;
+  reader.classList.add('on');
+  document.getElementById('rClose').focus();
+}
+grid.addEventListener('click', e => { const b = e.target.closest('.piece'); if (b) openPiece(+b.dataset.i); });
+document.getElementById('rClose').onclick = () => reader.classList.remove('on');
+reader.addEventListener('click', e => { if (e.target === reader) reader.classList.remove('on'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') reader.classList.remove('on'); });
+</script>
+</body>
+</html>
